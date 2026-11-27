@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convix — Convert JSON, YAML, Robux, Units &amp; More, Instantly</title>
+<meta name="description" content="Convix is a free, ultra-simple converter that runs in your browser. Pick a format, paste your content, and get the result instantly. JSON, YAML, CSV, XML, Base64, Markdown, Robux, mouse sensitivity, units and storage.">
+<meta name="keywords" content="converter, JSON to YAML, YAML to JSON, CSV converter, Markdown to HTML, Base64, Robux to USD, mouse sensitivity converter, unit converter, storage converter">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Convix">
+<meta name="theme-color" content="#05070a">
+<link rel="canonical" href="https://convix.vercel.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Convix">
+<meta property="og:title" content="Convix — convert anything, instantly">
+<meta property="og:description" content="Pick a format, paste your content, get the result. JSON, YAML, CSV, Robux, units and more — all in your browser.">
+<meta property="og:url" content="https://convix.vercel.app/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convix — convert anything, instantly">
+<meta name="twitter:description" content="One converter box. JSON, YAML, CSV, Base64, Markdown, Robux, units. Zero uploads.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b0f'/%3E%3Cpath d='M45 22a17 17 0 1 0 0 20' fill='none' stroke='%232ee6c5' stroke-width='6.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Convix Converter",
+  "url": "https://convix.vercel.app/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "description": "A one-box converter for data formats, text styles, Robux, mouse sensitivity, units and digital storage. Runs entirely in the browser.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#converter">Skip to converter</a>
+
+<header class="topbar">
+  <div class="shell topbar-in">
+    <a class="brand" href="#converter" aria-label="Convix — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="30" height="30"><path d="M27 11.6a11.4 11.4 0 1 0 0 12.8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">Convix</span>
+    </a>
+
+    <div class="topbar-tools">
+      <button class="pill" id="statsPill" type="button" aria-expanded="false" aria-controls="statsPanel" title="Your activity">
+        <span class="pill-flame" aria-hidden="true">🔥</span>
+        <span id="streakPill">0</span>
+        <span class="pill-sep" aria-hidden="true"></span>
+        <span id="xpPill">0 XP</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between dark and light mode" title="Dark / light mode">
+        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.4A8.5 8.5 0 1 1 9.6 4a6.8 6.8 0 0 0 10.4 10.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="stats-panel" id="statsPanel" hidden>
+      <div class="stats-top">
+        <div>
+          <p class="stats-label">Level</p>
+          <p class="stats-value" id="statsLevel">1</p>
+        </div>
+        <div>
+          <p class="stats-label">Conversions</p>
+          <p class="stats-value" id="statsTotal">0</p>
+        </div>
+        <div>
+          <p class="stats-label">Streak</p>
+          <p class="stats-value" id="statsStreak">0</p>
+        </div>
+      </div>
+      <div class="stats-meter" aria-hidden="true"><span id="statsMeter"></span></div>
+      <p class="stats-note" id="statsNote">0 XP to the next level</p>
+      <p class="stats-label stats-label-badges">Badges</p>
+      <ul class="stats-badges" id="statsBadges"></ul>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="hero">
+    <h1>Convix converts anything, <span class="accent">instantly.</span></h1>
+    <p>The universal converter. Pick a format, paste your content, and the result appears as you type. Everything runs in your browser — nothing is uploaded.</p>
+  </section>
+
+  <section class="converter" id="converter" aria-label="Converter">
+    <div class="convert-bar">
+      <div class="picker">
+        <label for="fromSel">Convert from</label>
+        <div class="select-wrap">
+          <select id="fromSel"></select>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="picker-hint" id="fromHint">Choose what you are starting with</p>
+      </div>
+
+      <button class="swap-btn" id="swapBtn" type="button" aria-label="Swap input and output formats" title="Swap formats">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 8h11l-3-3M17 16H6l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="picker">
+        <label for="toSel">Convert to</label>
+        <div class="select-wrap">
+          <select id="toSel"></select>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="picker-hint" id="toHint">Only formats that work are shown</p>
+      </div>
+    </div>
+
+    <div class="panes">
+      <div class="pane">
+        <div class="pane-head">
+          <h2>Input</h2>
+          <span class="detect-chip" id="detectChip" hidden></span>
+        </div>
+        <textarea id="input" spellcheck="false" placeholder="Paste or type your content here…" aria-label="Input content"></textarea>
+        <div class="pane-foot">
+          <div class="foot-left">
+            <button class="mini-btn" id="pasteBtn" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="4" width="8" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              Paste
+            </button>
+            <button class="mini-btn" id="clearBtn" type="button">Clear</button>
+            <button class="mini-btn" id="uploadBtn" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Upload file
+            </button>
+            <input type="file" id="fileInput" accept=".json,.csv,.txt,.md,.yaml,.yml,.xml,.html" hidden>
+          </div>
+          <span class="counter" id="inCount">0 characters</span>
+        </div>
+      </div>
+
+      <div class="pane pane-out">
+        <div class="pane-head">
+          <h2>Result</h2>
+          <span class="out-badge" id="outType"></span>
+        </div>
+        <div class="output" id="output" data-empty="Your converted result will appear here"></div>
+        <div class="pane-foot">
+          <button class="copy-btn" id="copyBtn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 5.5H6a1.5 1.5 0 0 0-1.5 1.5v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>Copy result</span>
+          </button>
+          <button class="mini-btn" id="downloadBtn" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download file
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="error-line" id="errorLine" role="status" aria-live="polite" hidden></p>
+  </section>
+
+  <div class="presets" aria-label="Popular conversions">
+    <button type="button" class="preset" data-from="json" data-to="yaml">JSON → YAML</button>
+    <button type="button" class="preset" data-from="yaml" data-to="json">YAML → JSON</button>
+    <button type="button" class="preset" data-from="markdown" data-to="html">Markdown → HTML</button>
+    <button type="button" class="preset" data-from="robux" data-to="usd">Robux → USD</button>
+    <button type="button" class="preset" data-from="cm" data-to="in">cm → inches</button>
+    <button type="button" class="preset" data-from="gb" data-to="mb">GB → MB</button>
+  </div>
+
+  <section class="ad-slot" aria-label="Advertising space">
+    <span class="ad-tag">Advertisement</span>
+    <p class="ad-copy">Responsive banner · 970×90</p>
+  </section>
+
+  <section class="faq">
+    <h2>Good to know</h2>
+    <details>
+      <summary>Is my content uploaded anywhere?</summary>
+      <p>No. Every conversion runs in your browser with JavaScript. Your files, tokens and text never leave your device.</p>
+    </details>
+    <details>
+      <summary>How does Auto-detect work?</summary>
+      <p>It checks whether your input is valid JSON, a Unix timestamp, or plain text, and picks the right starting format for you.</p>
+    </details>
+    <details>
+      <summary>Why can I only choose some formats?</summary>
+      <p>The target list is filtered to formats that can actually be produced from your source. That keeps impossible pairs out of your way.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-name">Convix</span>
+        <p>One converter box. Free, fast and private.</p>
+      </div>
+      <p class="foot-note">Robux rates are illustrative and not financial advice. Roblox is a trademark of Roblox Corporation; this site is not affiliated with it.</p>
+    </div>
+    <div class="ad-slot ad-foot" aria-label="Footer advertising space">
+      <span class="ad-tag">Advertisement</span>
+      <p class="ad-copy">Footer banner · 728×90</p>
+    </div>
+    <p class="copyright">© <span id="year">2026</span> Convix. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="assets/lib.js"></script>
+<script src="assets/convert.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
