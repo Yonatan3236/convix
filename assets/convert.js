@@ -358,7 +358,8 @@
     if (!s) return null;
     if (/^[\[{]/.test(s)) { try { JSON.parse(s); return 'json'; } catch (e) { /* keep looking */ } }
     if (/^\d{9,13}$/.test(s)) return 'timestamp';
-    if (/^[A-Za-z0-9+/=\s]{8,}$/.test(s) && /^[A-Za-z0-9+/=]+$/.test(s.replace(/\s/g, '')) && s.length % 4 === 0) {
+    const b64clean = s.replace(/\s/g, '');
+    if (/^[A-Za-z0-9+/=\s]{8,}$/.test(s) && /^[A-Za-z0-9+/=]+$/.test(b64clean) && b64clean.length % 4 === 0) {
       try { const d = M.b64decode(s); if (/[\x20-\x7E\u0590-\u05FF]{3,}/.test(d)) return 'base64'; } catch (e) { /* not base64 */ }
     }
     if (/^#{1,6}\s|^\s*[-*]\s|\[.+\]\(.+\)/m.test(s)) return 'markdown';
